@@ -72,6 +72,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
       - run: sudo apt-get install --yes --no-install-recommends pkg-config nettle-dev
       - run: cargo clippy --no-deps --workspace --all-targets --all-features --tests -- -A unknown_lints -A deprecated
   rustdoc:
